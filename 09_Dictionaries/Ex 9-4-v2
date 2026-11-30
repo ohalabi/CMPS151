@@ -1,41 +1,86 @@
 
 """
     4. Unique Words
-Write a program that opens a specified text file then displays a list of all the unique and repeated words
-found in the file.
+
+Write a program that opens a specified text file and uses sets to analyze
+the words in it. The program should display:
+
+1. The words that appear **only once** in the file.
+2. All the **distinct** words in the file (each word listed once, no
+    matter how many times it appears).
+3. The words that are **repeated** (appear more than once).
+
+Display each list in alphabetical order.
+
+**Sample input file** (`sample.txt`):
+
+```text
+the cat sat on the mat
+the dog sat on the log
+```
+
+**Sample output:**
+
+```text
+Enter the filename to read from: sample.txt
+
+Words that appear only once in the file:
+cat dog log mat
+
+All distinct words in the file:
+cat dog log mat on sat the
+
+Repeated words in the file:
+on sat the
+```
     """
+
+
 def main():
     # Get the name of the input file
-    input_name = input("Enter the name of the input file: ")
-    
+    input_name = input("Enter the filename to read from: ")
+
     # Open the input file and read the text
     with open(input_name, 'r') as input_file:
         text = input_file.read()
-        words = text.split()
 
-        # Normalize words by removing punctuation and converting to lowercase
-        # [expression for item in iterable if condition]
-        # normalized_words = [''.join(char for char in word if char.isalnum()).lower() for word in words]
+    words = text.split()
 
-        # Create sets for unique and repeated words
-        unique_words = set()
-        repeated_words = set()
+    # Normalize words by removing punctuation and converting to lowercase
+    # [expression for item in iterable if condition]
+    # words = [''.join(char for char in word if char.isalnum()).lower() for word in words]
 
-        for word in words:
-            if word in unique_words:
-                repeated_words.add(word)
-            else:
-                unique_words.add(word)
+    # distinct_words: every word seen at least once
+    # repeated_words: words seen a second (or later) time
+    distinct_words = set()
+    repeated_words = set()
 
-        # Print the results
-        print("Repeated words:")
-        for word in sorted(repeated_words):
-            print(word)
-            
-        print('\nUnique words:')
-        for word in sorted(unique_words):
-            print(word)
+    for word in words:
+        if word in distinct_words:
+            repeated_words.add(word)
+        else:
+            distinct_words.add(word)
+
+    # Words that appear only once = distinct words that were never repeated
+    once_words = distinct_words - repeated_words
+
+    # Print the results in alphabetical order
+    # print words that appear only once
+    print("\nWords that appear only once in the file:")
+    for word in sorted(once_words):
+        print(word, end=' ')
+
+    # print all distinct words
+    print("\n\nAll distinct words in the file:")
+    for word in sorted(distinct_words):
+        print(word, end=' ')
+
+    # print repeated words
+    print("\n\nRepeated words in the file:")
+    for word in sorted(repeated_words):
+        print(word, end=' ')
+    print()
+
 
 # Call the main function
-if __name__ == '__main__':
-    main()
+main()
